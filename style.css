@@ -1,0 +1,165 @@
+:root {
+  --glass: rgba(255,255,255,0.08);
+  --text: #fff;
+}
+
+body.light {
+  --glass: rgba(0,0,0,0.08);
+  --text: #000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Poppins, sans-serif;
+}
+
+body {
+  color: var(--text);
+  background: #0f2027;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 10%;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url("images/hero-bg.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+/* PROFILE PHOTO */
+.profile-pic {
+  width: 160px;
+  height: 160px;
+  margin: auto;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(45deg, #f7931a, #00ffd5);
+  animation: glow 3s infinite alternate;
+}
+
+.profile-pic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 15px #f7931a; }
+  to { box-shadow: 0 0 30px #00ffd5; }
+}
+
+/* RESUME BUTTON */
+.resume-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 26px;
+  background: #f7931a;
+  color: #000;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* SECTIONS */
+.section {
+  padding: 80px 10%;
+  background: linear-gradient(135deg, #0f2027, #203a43);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+/* GRID + CARD */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card i {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
+/* SKILL COLORS */
+.blockchain i { color: #f7931a; }
+.python i { color: #3776ab; }
+.html i { color: #e34f26; }
+.css i { color: #2965f1; }
+
+/* TIMELINE */
+.timeline {
+  max-width: 600px;
+  margin: auto;
+}
+
+.timeline-item {
+  background: var(--glass);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
